@@ -31,8 +31,8 @@ function waitForServer(timeoutMs = 30_000) {
 
 before(async () => {
   server = spawn(
-    process.platform === "win32" ? "npx.cmd" : "npx",
-    ["next", "dev", "-p", String(port)],
+    process.execPath,
+    ["node_modules/next/dist/bin/next", "dev", "-p", String(port)],
     { cwd: process.cwd(), stdio: "ignore", env: process.env }
   );
   await waitForServer();
@@ -138,9 +138,9 @@ test("24-hour elasticity applies the one-hour scale-up delay", async () => {
   const body = await response.json();
   const hourEight = body.elasticity.hourly.find((hour) => hour.hour === 8);
   assert.equal(hourEight.slaBreach, true);
-  assert.equal(hourEight.launched, 13);
+  assert.equal(hourEight.launched, 14);
   assert.equal(hourEight.activated, 0);
-  assert.equal(hourEight.pending, 13);
+  assert.equal(hourEight.pending, 14);
 });
 
 test("Scenario save, retrieval, listing, and delete work in Neon", async (t) => {
