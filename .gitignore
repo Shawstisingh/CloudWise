@@ -1,0 +1,6 @@
+.neon
+node_modules/
+.next/
+out/
+.env
+.env*.local
